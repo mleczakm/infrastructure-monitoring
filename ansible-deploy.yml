@@ -17,12 +17,13 @@
     beszel_port: "{{ (frog_ssh_port | int + 10000) }}"
     beszel_hostname: "{{ frog_prefix }}-{{ beszel_port }}.wykr.es"
     # Vial (https://github.com/mleczakm/vial) - a Beszel fork with upstream fixes merged in.
-    # Drop-in replacement for Beszel (same binaries, env vars, data dir and DB); container-health
-    # alerts (henrygd/beszel#2225) are upstream now, so the old mleczakm/beszel image is no longer needed.
-    beszel_image: "ghcr.io/mleczakm/vial/beszel:0.22.0"
+    # Drop-in replacement for Beszel: it reuses the existing /beszel_data volume and database.
+    # Container/volume names stay `beszel`/`beszel_data` on purpose, so the data carries over.
+    # Container-health alerts (henrygd/beszel#2225) are upstream now, so mleczakm/beszel is no longer needed.
+    beszel_image: "ghcr.io/mleczakm/vial:0.22.1"
 
     # Beszel Agent (Vial build; reports container memory correctly inside an LXC - henrygd/beszel#2285)
-    beszel_agent_image: "ghcr.io/mleczakm/vial/beszel-agent:0.22.0"
+    beszel_agent_image: "ghcr.io/mleczakm/vial-agent:0.22.1"
     beszel_agent_name: "beszel-agent"
     beszel_agent_volume: "beszel_agent_data"
     beszel_agent_listen: "45876"  # listens inside container; outbound-only (no host publish)
