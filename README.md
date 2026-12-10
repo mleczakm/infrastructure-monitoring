@@ -48,5 +48,5 @@ act push -W .github/workflows/deploy.yml --secret-file .secrets --dryrun
 
 ## FAQ
 
-- **Gdzie są sekrety?** Tylko jako sekrety GitHub Actions lub zmienne środowiskowe. Repo i inventory Ansible nie zawierają haseł.
+- **Gdzie są sekrety?** Tylko jako sekrety GitHub Actions lub zmienne środowiskowe. Repo nie zawiera haseł ani nazwy hosta (inventory Ansible jest budowane w locie z sekretu `FROG_SERVER`).
 - **Czy Beszel Agent wystawia porty?** Nie, działa wyłącznie outbound przez HTTPS.

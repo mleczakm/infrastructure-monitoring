@@ -48,5 +48,5 @@ jobs:
           BESZEL_AGENT_KEY: ${{ secrets.BESZEL_AGENT_KEY }}
           BESZEL_AGENT_TOKEN: ${{ secrets.BESZEL_AGENT_TOKEN }}
         run: |
-          ansible-playbook -i ansible-inventory ansible-deploy.yml \
+          ansible-playbook -i "${FROG_SERVER}," ansible-deploy.yml \
             --diff

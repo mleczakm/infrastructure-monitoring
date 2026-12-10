@@ -1,6 +1,6 @@
 ---
 - name: Deploy infrastructure-monitoring to FROG
-  hosts: frog
+  hosts: all
   gather_facts: true
 
   # No global become; use become only where needed
